@@ -146,10 +146,11 @@ Zenodo reads `.zenodo.json` and ignores `CITATION.cff` when both exist.
   Test: `gh api repos/{owner}/{repo}/commits/develop --jq .sha` equals `gh api repos/{owner}/{repo}/commits/vX.Y.Z --jq .sha`, and `gh run list --repo {owner}/{repo} --commit <sha>` lists at least one run with every conclusion `success`.
 
 ## Checklist for feral cat data curation
-- [ ] **Scope**: Does the pull request or commits on local branch touch only data files and their corresponding datapackage.json? Are code, scripts, Makefile, pipelines, and configuration left out? Are derived, generated, and scratch files excluded?
+
+- [ ] **Scope**: Does the pull request or commits on local branch touch only data files and their corresponding `datapackage.json`? Are code, scripts, Makefile, pipelines, and configuration left out? Are derived, generated, and scratch files excluded?
 - [ ] **Passing**: Is the CI pipeline or at least the validation on the modified folders passing? Do the results match what the author likely intended?
-- [ ] **Schema conformance**: Does the header stay unchanged, with the same columns and order as the resource schema? Does every new value respect the defined types, enums, patterns, ranges, and required fields?
-- [ ] **Referential integrity**: Does every new ID, person, and zone exist in its catalog resource (cameras_positions, cameras_ids, traps_ids, positions_info, responsables, unique_lines/list_of_lines)? If a genuinely new ID is introduced, is its catalog resource updated in the same pull request?
+- [ ] **Schema conformance**: Does the header stay unchanged, with the same columns and order as the resource schema? Does every new value respect the defined types, enums, patterns, ranges, and required fields? See [metadata](/protocolo_avanzado/metadatos) and [validation](/protocolo_avanzado/validacion) as references.
+- [ ] **Referential integrity**: Does every new ID, person, and zone exist in its catalog resource (`cameras_positions`, `cameras_ids`, `traps_ids`, `positions_info`, `responsables`, `unique_lines`/`list_of_lines`)? If a genuinely new ID is introduced, is its catalog resource updated in the same pull request?
 - [ ] **Uniqueness**: Are the primary keys still unique? Are there no exact or near-duplicate rows, and no rows that already existed before the update?
 - [ ] **Formatting**: Is the file UTF-8, LF, comma-delimited, with no trailing whitespace and consistent quoting? Are conventions consistent (ISO YYYY-MM-DD dates, . decimal separator, unpadded integers, NA for missing values)?
 - [ ] **Standardized values**: Are capitalization and spelling of names and categories consistent with the rest of the table? Are IDs padded consistently?
