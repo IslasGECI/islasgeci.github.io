@@ -12,7 +12,7 @@ Six kinds of work each have their own review checklist:
 - **Reports** are published directly in Zenodo.
 - **Datasets** are curated before publication and then published directly in Zenodo.
 - **Software releases** are archived on Zenodo by the GitHub integration.
-- **Raw data curation** after the curation process this files are stored on our tabular data packages. 
+- **Feral cat data curation** happens before the data is stored in our tabular data packages.
 
 The conventions these checklists reference are defined in the [Style Guide](/guia_de_estilo/STYLEGUIDE).
 
