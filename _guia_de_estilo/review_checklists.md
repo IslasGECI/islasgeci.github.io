@@ -2,7 +2,7 @@
 layout: page
 title: Review Checklists
 tagline: Guía de estilo
-description: Checklists for reviewing Class 1 and Class 3 pull requests, data curation and for publishing reports, datasets, and software releases in Zenodo
+description: Checklists for reviewing Class 1 and Class 3 pull requests, curating feral cat data, and publishing reports, datasets, and software releases on Zenodo.
 ---
 
 Six kinds of work each have their own review checklist:
