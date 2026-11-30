@@ -145,7 +145,7 @@ Zenodo reads `.zenodo.json` and ignores `CITATION.cff` when both exist.
 - [ ] **Passing**: the release tags the remote `develop` HEAD, and that commit passed CI.
   Test: `gh api repos/{owner}/{repo}/commits/develop --jq .sha` equals `gh api repos/{owner}/{repo}/commits/vX.Y.Z --jq .sha`, and `gh run list --repo {owner}/{repo} --commit <sha>` lists at least one run with every conclusion `success`.
 
-## Checklist for cat data curation
+## Checklist for feral cat data curation
 - [ ] **Scope**: Does the pull request or commits on local branch touch only data files and their corresponding datapackage.json? Are code, scripts, Makefile, pipelines, and configuration left out? Are derived, generated, and scratch files excluded?
 - [ ] **Passing**: Is the CI pipeline or at least the validation on the modified folders passing? Do the results match what the author likely intended?
 - [ ] **Schema conformance**: Does the header stay unchanged, with the same columns and order as the resource schema? Does every new value respect the defined types, enums, patterns, ranges, and required fields?
