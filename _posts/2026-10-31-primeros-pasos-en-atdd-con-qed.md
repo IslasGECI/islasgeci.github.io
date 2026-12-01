@@ -21,7 +21,7 @@ La prueba de aceptación pasa cuando el comportamiento completo existe.
 
 Una especificación es un conjunto de criterios, escrito en un archivo TOML.
 Un criterio de aceptación es un elemento de la especificación.
-Un escenario es la descripción de un criterio en lenguaje natural (prosa).
+Un escenario es la descripción de un criterio en prosa con la estructura Given/When/Then.
 Cada criterio apunta a una prueba de aceptación, que es el mismo escenario escrito como código.
 Escribimos cada escenario como parte de un criterio y después como prueba.
 El criterio y su prueba definen qué significa terminar.
@@ -101,6 +101,12 @@ Esta es una práctica nueva, porque, hasta ahora, escribíamos las pruebas sin e
 Cada funcionalidad puede tener múltiples criterios de aceptación.
 Podemos escribir los escenarios de todos los criterios antes de escribir la primera prueba de aceptación.
 
+Escribimos cada escenario en tres secciones etiquetadas: `Given:`, `When:` y `Then:`.
+`Given:` describe el estado inicial, `When:` una sola acción y `Then:` el resultado que observa quien usa la interfaz pública.
+Usamos `And:` para continuar `Given:` o `Then:`, nunca `When:`, porque cada escenario observa un solo evento.
+Cada línea de `Then:` nombra algo que la interfaz pública devuelve: una respuesta, un código de estado, un cuerpo, un campo, una cabecera o el esquema OpenAPI.
+El estado interno no es un resultado; si el escenario menciona una fila o una fecha guardada, lo escribimos como lo que el cliente observa.
+
 Aquí hay una plantilla para un criterio en `specs/<funcionalidad>.spec.toml` para Python con `pytest`.
 
 ```toml
@@ -110,7 +116,10 @@ Aquí hay una plantilla para un criterio en `specs/<funcionalidad>.spec.toml` pa
 
  [[criteria]]
  description = """
- <Escenario de aceptación en lenguaje natural, con ejemplos concretos.>
+ Given: <estado inicial, con los datos concretos que lo producen>
+ When: <la única acción>
+ Then: <lo que devuelve la interfaz pública>
+ And: <otro aspecto observable del mismo resultado, si hace falta>
  """
  skip = "Not implemented"
  [criteria.verify]
