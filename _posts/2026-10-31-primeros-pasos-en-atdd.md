@@ -12,22 +12,20 @@ Aquí explicamos la práctica que estamos adoptando.
 ## De TDD a ATDD
 
 Con TDD escribimos una prueba unitaria (que truena) desde la perspectiva del programador; luego escribimos el código que la hace pasar.
-Con ATDD escribimos primero una prueba de aceptación, que observa el sistema por su interfaz pública desde la perspectiva de quien lo usa.
+Con ATDD escribimos primero una prueba de aceptación, que observa el sistema por su interfaz pública desde la perspectiva del usuario.
 
 El ciclo tiene dos bucles.
 El bucle externo es la prueba de aceptación, que truena mientras la funcionalidad no existe.
 El bucle interno es TDD, que construye las piezas internas con pruebas unitarias.
-La prueba de aceptación pasa cuando el comportamiento completo existe.
+La prueba de aceptación pasa cuando la funcionalidad ha sido implementada.
 
-La especificación es el conjunto de pruebas de aceptación; no hay un archivo aparte.
-Un criterio de aceptación es una prueba de aceptación.
-El escenario es la descripción del criterio con la estructura Given/When/Then.
-El escenario vive en el docstring de la prueba, así que la prosa y el código son el mismo archivo.
+Cada criterio de aceptación es una prueba de aceptación; su escenario es la descripción en prosa con la estructura Given/When/Then.
+El escenario vive en el docstring de la prueba, así que la prosa y el código están juntos en el mismo archivo.
 Escribimos el escenario antes que el código de la prueba.
 La prueba define qué significa terminar.
 
 Una prueba que truena es un criterio empezado y no implementado.
-Una prueba omitida es un criterio que todavía no empezamos.
+Una prueba omitida (skipped) es un criterio que todavía no empezamos.
 
 ## El flujo de trabajo
 
@@ -45,6 +43,9 @@ El objetivo `acceptance` corre solo las pruebas de aceptación; `tests` sigue si
 ```make
  acceptance:
  	pytest --verbose tests/test_acceptance_*.py
+
+ tests:
+ 	pytest --verbose --ignore-glob='*_acceptance_*.py'
 ```
 
 En R, el objetivo corre `testthat::test_dir("tests/testthat", filter = "acceptance", stop_on_failure = TRUE)` con `Rscript -e`.
@@ -172,7 +173,7 @@ La prueba en R es un archivo por funcionalidad en `tests/testthat/test_acceptanc
 testthat corre el archivo en una sesión nueva, sin el paquete adjunto.
 Por eso el archivo empieza con `library(<paquete>)`: así solo alcanza la interfaz pública y no los ayudantes internos.
 
-En Python, la lista de criterios sin implementar se ve con `pytest -rs`.
+En Python, la lista de criterios sin implementar se ve con `pytest --report-chars=s`.
 En R, el reporte de testthat muestra las pruebas omitidas.
 La lista de pruebas omitidas es el plan, no una deuda; el canal verifica las pruebas que corren.
 Nada exige implementar todas las pruebas omitidas.
@@ -190,6 +191,5 @@ Para pasar de rojo a verde en una iteración de ATDD, nos tomará muchas iteraci
 
 ## Conclusión
 
-La especificación queda en el repositorio y el canal verifica las pruebas que corren.
 La lista de pruebas omitidas muestra lo que falta; el canal no exige completarla.
 El siguiente proyecto empieza con un criterio: escribimos su escenario y su prueba.
