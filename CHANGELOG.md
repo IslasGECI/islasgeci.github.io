@@ -23,6 +23,7 @@ incremented for each release.
 
 ### Changed
 
+- Post `/2026/10/31/primeros-pasos-en-atdd-con-qed/` moved to `/2026/10/31/primeros-pasos-en-atdd/`; the acceptance tests are now the specification.
 - Post `/2023/12/06/evaluacion-desempeño-post-mortem/` moved to `/2023/12/06/evaluacion-desempeno-post-mortem/`.
 - `/guia_de_estilo/review_checklists` now includes the checklist for publishing a report in Zenodo.
 - `/guia_de_estilo/review_checklists` now includes the checklist for archiving a software release on Zenodo.

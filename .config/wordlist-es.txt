@@ -1,4 +1,4 @@
-personal_ws-1.1 es 589 utf-8
+personal_ws-1.1 es 591 utf-8
 aalge
 access
 actions
@@ -147,6 +147,7 @@ digitalocean
 discussions
 docker
 docs
+docstring
 doi
 donoho
 dpz
@@ -209,6 +210,7 @@ get
 git
 github
 gitkraken
+given
 glmm
 gls
 gmail
@@ -431,7 +433,6 @@ put
 pytest
 python
 qa
-qed
 qmk
 quantifying
 queries
@@ -531,11 +532,11 @@ testing
 testthat
 text
 the
+then
 title
 tmux
 to
 tom
-toml
 top
 train
 transectos
@@ -573,6 +574,7 @@ webserver
 weigers
 what
 whatsapp
+when
 wiki
 will
 windows
